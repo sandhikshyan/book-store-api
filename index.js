@@ -23,6 +23,13 @@ app.get('/books/:id', (req, res) => {
 })
 
 app.post('/books', (req, res) => {
+  const length = books.length;
+  const id = length + 1;
+  const book = { id: id, ...req.body };
+  console.log(book);
+  res.json({
+    message: "Book written"
+  })
   
 })
 
