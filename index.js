@@ -41,5 +41,13 @@ app.post('/books', (req, res) => {
   })
 })
 
+app.delete('/books/:id', (req, res) => {
+  const id = Number(req.params.id);
+  const book = books.find((e) => e.id === id);
+  if (!book) return res.status(404).json({ error: "This Book does not exist in the database." });
+  books.splice(book.id, 1);
+  return res.status(201).json({ message: `Book with id: ${book.id} deleted successfully` });
+})
+
 
 app.listen(PORT, () => { console.log(`Application server is running at port ${PORT}`) });
