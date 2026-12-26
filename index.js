@@ -25,12 +25,21 @@ app.get('/books/:id', (req, res) => {
 app.post('/books', (req, res) => {
   const length = books.length;
   const id = length + 1;
-  const book = { id: id, ...req.body };
-  console.log(book);
+  const { title, author } = req.body;
+
+  if (!title || title === '') return res.status(400).json({
+    error: "Title is required",
+  })
+
+  if (!author || author === '') return res.status(400).json({
+    error: 'Author is required',
+  })
+  const book = { id, title, author };
+  books.push(book);
+
   res.json({
     message: "Book written"
   })
-  
 })
 
 
